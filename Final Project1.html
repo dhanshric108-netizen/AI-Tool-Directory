@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Tools Directory</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+
+    :root{
+      --bg:#eef4fb;
+      --panel:#ffffff;
+      --text:#1c2a3a;
+      --muted:#627388;
+      --line:#d9e5f3;
+      --brand:#0f62d6;
+      --brand-2:#00a88a;
+      --chip:#ecf3ff;
+      --shadow:0 12px 26px rgba(26,60,107,.10);
+      --space-1:8px;
+      --space-2:12px;
+      --space-3:16px;
+      --space-4:20px;
+      --space-5:28px;
+      --radius-sm:10px;
+      --radius-md:14px;
+      --radius-lg:18px;
+      --focus-ring:0 0 0 3px rgba(15,98,214,.24);
+    }
+    [data-theme="dark"]{
+      --bg:#0d1724;
+      --panel:#131f30;
+      --text:#e7efff;
+      --muted:#a8b6cc;
+      --line:#24354e;
+      --brand:#4a92ff;
+      --brand-2:#16b89a;
+      --chip:#1b2b43;
+      --shadow:0 12px 26px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      padding:var(--space-4);
+      font-family:"Manrope",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(700px 300px at 10% 0%, #dfeeff 0%, transparent 60%),
+        radial-gradient(700px 300px at 90% 0%, #ddf8f2 0%, transparent 60%),
+        var(--bg);
+    }
+    .wrap{max-width:1180px;margin:0 auto}
+    .hero{
+      position:relative;
+      overflow:hidden;
+      border-radius:var(--radius-lg);
+      padding:var(--space-5);
+      color:#fff;
+      background:linear-gradient(130deg,#0d4a93,#0f62d6 55%,#0ea07f);
+      box-shadow:0 16px 34px rgba(13,74,147,.28);
+    }
+    .hero h1{margin:0;font-size:38px;line-height:1.1}
+    .hero p{margin:8px 0 0;max-width:720px;color:#e9f3ff}
+    .hero-visual{
+      position:absolute;right:-40px;top:-30px;width:260px;height:260px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%,#ffffff8f,#ffffff19 60%,transparent 61%);
+      border:1px solid #ffffff4d;
+    }
+    .hero-visual:before,.hero-visual:after{
+      content:"";position:absolute;border-radius:50%;border:1px solid #ffffff4d
+    }
+    .hero-visual:before{width:180px;height:180px;left:40px;top:40px}
+    .hero-visual:after{width:100px;height:100px;left:80px;top:80px}
+    .top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+    .top-nav a{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      text-decoration:none;
+      background:#fff;
+      color:#15457f;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+    }
+    .top-nav a.active{
+      background:#103d70;
+      color:#fff;
+    }
+    [data-theme="dark"] .top-nav a{
+      background:#1b2d45;
+      color:#dfeaff;
+    }
+    [data-theme="dark"] .top-nav a.active{
+      background:#4a92ff;
+      color:#08152a;
+    }
+    .sticky-nav{
+      position:sticky;
+      top:8px;
+      z-index:50;
+      padding:8px;
+      border-radius:14px;
+      background:rgba(255,255,255,.12);
+      backdrop-filter:blur(8px);
+    }
+    .hero-controls{
+      margin-top:10px;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .hero-controls button{
+      background:#ffffff;
+      color:#15457f;
+      font-weight:800;
+      padding:8px 12px;
+    }
+    .beginner-path{
+      margin-top:12px;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .beginner-path a{
+      text-decoration:none;
+      color:#fff;
+      border:1px solid #ffffff63;
+      border-radius:999px;
+      padding:7px 12px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .section{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius-md);
+      padding:var(--space-4);
+      margin-top:var(--space-3);
+      box-shadow:var(--shadow);
+    }
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .section-head h2{margin:0}
+    .pill{font-size:12px;font-weight:700;padding:6px 10px;background:var(--chip);border-radius:999px;color:#18497f}
+
+    .grid-5{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:10px;
+    }
+    .mini{
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#f9fbff;
+      padding:12px;
+    }
+    .mini a{text-decoration:none;color:var(--brand);font-weight:800}
+
+    label{display:block;font-weight:700;font-size:14px;margin:10px 0 6px}
+    input,select,textarea{
+      width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:inherit
+    }
+    input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{
+      outline:none;
+      box-shadow:var(--focus-ring);
+    }
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    button{
+      border:none;border-radius:8px;padding:9px 14px;cursor:pointer;
+      background:var(--brand);color:#fff;font-family:inherit;font-weight:700
+    }
+    button.alt{background:var(--brand-2)}
+    button.ghost{
+      background:#edf4ff;
+      color:#204f84;
+      border:1px solid #cfe0f7;
+    }
+    [data-theme="dark"] button.ghost{
+      background:#1d2f47;
+      color:#dcebff;
+      border-color:#2e4464;
+    }
+
+    .tool-filter{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns:minmax(220px,1fr) minmax(220px,1fr) auto;
+      gap:10px;
+      align-items:end;
+    }
+    .tool-filter .filter-field{margin:0}
+    .tool-count{
+      margin-top:10px;
+      color:#305173;
+      font-size:13px;
+      font-weight:700;
+    }
+    [data-theme="dark"] .tool-count{color:#c2d6f2}
+    .tool-sections{
+      margin-top:14px;
+      display:grid;
+      gap:14px;
+    }
+    .tool-group{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px;
+      background:#fbfdff;
+    }
+    .group-title{
+      margin:0 0 8px;
+      font-size:15px;
+      color:#1d4b80;
+      font-weight:800;
+    }
+    .tools{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+    }
+    .card{
+      border:1px solid #e1ebf7;
+      border-radius:12px;
+      background:#fff;
+      padding:14px;
+      box-shadow:0 7px 16px rgba(27,61,104,.08);
+      transition:.2s ease;
+      display:flex;
+      flex-direction:column;
+      min-height:218px;
+    }
+    .card:hover{transform:translateY(-3px);box-shadow:0 14px 22px rgba(27,61,104,.14)}
+    .card-top{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      align-items:center;
+      gap:10px;
+      width:100%;
+    }
+    .tool-title{
+      --logo-size:28px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:0;
+    }
+    .tool-logo{
+      width:var(--logo-size);
+      height:var(--logo-size);
+      min-width:var(--logo-size);
+      min-height:var(--logo-size);
+      display:block;
+      border-radius:8px;
+      border:1px solid #d7e3f4;
+      background:#fff;
+      object-fit:contain;
+      object-position:center;
+      aspect-ratio:1 / 1;
+      padding:3px;
+      box-sizing:border-box;
+      flex:0 0 var(--logo-size);
+    }
+    .tool-title h3{
+      margin:0;
+      font-size:16px;
+      line-height:1.25;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      min-width:0;
+    }
+    @media (max-width:768px){
+      .tool-title{--logo-size:24px;gap:8px}
+      .tool-title h3{font-size:15px}
+    }
+    .badge{font-size:11px;padding:4px 8px;border-radius:999px;background:#edf5ff;color:#204f84;font-weight:700}
+    .card p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+      min-height:42px;
+    }
+    .stars{color:#f3ac11;letter-spacing:1px}
+    .card a{
+      text-decoration:none;display:inline-block;margin-top:8px;
+      background:var(--brand);color:#fff;padding:8px 11px;border-radius:8px;font-size:13px;font-weight:700
+    }
+    .card-actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:auto;
+      padding-top:8px;
+    }
+    .card-actions a,
+    .card-actions button{
+      margin-top:0;
+      flex:1;
+      min-width:110px;
+      text-align:center;
+    }
+    .use-prompt{
+      background:var(--brand-2);
+      color:#fff;
+    }
+    .fav-btn{
+      padding:6px 9px;
+      border-radius:8px;
+      border:1px solid #d7e3f4;
+      background:#fff;
+      color:#2e4763;
+      font-weight:800;
+    }
+    .fav-btn.active{
+      background:#fff6db;
+      border-color:#f0cb67;
+      color:#8b6200;
+    }
+    [data-theme="dark"] .fav-btn{
+      background:#1a2a41;
+      border-color:#2e4464;
+      color:#dce8ff;
+    }
+    [data-theme="dark"] .fav-btn.active{
+      background:#5c480f;
+      border-color:#94741e;
+      color:#fff0bf;
+    }
+
+    .promptBox{
+      margin-top:10px;padding:12px;border:1px solid #d6e7ff;background:#f6fbff;border-radius:10px;color:#22384f
+    }
+    .wizard-controls{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:8px;
+    }
+    .wizard-sub{
+      color:var(--muted);
+      font-size:14px;
+    }
+    .wizard-steps{
+      position:relative;
+      margin-top:14px;
+      padding-left:0;
+    }
+    .wizard-step{
+      position:relative;
+      border:1px solid #dbe8fb;
+      background:linear-gradient(180deg,#fbfdff,#f4f9ff);
+      border-radius:12px;
+      padding:14px 14px 14px 56px;
+      margin-bottom:12px;
+      box-shadow:0 8px 16px rgba(27,61,104,.08);
+      opacity:0;
+      transform:translateY(12px);
+      transition:opacity .35s ease, transform .35s ease, box-shadow .2s ease;
+    }
+    .wizard-step.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .wizard-step:hover{
+      box-shadow:0 14px 24px rgba(27,61,104,.14);
+    }
+    .wizard-step:not(:last-child)::after{
+      content:"";
+      position:absolute;
+      left:27px;
+      top:50px;
+      width:2px;
+      height:calc(100% - 22px);
+      background:linear-gradient(180deg,#86aef0,#d3e2fa);
+    }
+    .wizard-dot{
+      position:absolute;
+      left:16px;
+      top:16px;
+      width:22px;
+      height:22px;
+      border-radius:50%;
+      background:var(--brand);
+      color:#fff;
+      font-size:12px;
+      font-weight:800;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .wizard-head{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:8px;
+      margin-bottom:6px;
+    }
+    .tool-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:4px 10px;
+      border-radius:999px;
+      background:#e8f1ff;
+      color:#184a83;
+      font-size:12px;
+      font-weight:700;
+    }
+    .wizard-empty{
+      border:1px dashed #c8d9f2;
+      border-radius:10px;
+      background:#f8fbff;
+      padding:14px;
+      color:#4e647d;
+      font-size:14px;
+    }
+    .roadmap-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:12px;
+      margin-top:12px;
+    }
+    .roadmap-card{
+      position:relative;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:14px;
+      background:linear-gradient(180deg,#ffffff,#f6faff);
+      box-shadow:0 8px 16px rgba(27,61,104,.08);
+    }
+    .roadmap-card::before{
+      content:"";
+      position:absolute;
+      left:0;
+      top:0;
+      width:4px;
+      height:100%;
+      border-radius:12px 0 0 12px;
+      background:linear-gradient(180deg,var(--brand),var(--brand-2));
+    }
+    .step-tag{
+      display:inline-block;
+      margin-bottom:8px;
+      font-size:12px;
+      font-weight:800;
+      color:#1f4f86;
+      background:#e9f2ff;
+      padding:4px 8px;
+      border-radius:999px;
+    }
+    .roadmap-card p{
+      margin:0;
+      color:#35506d;
+      font-size:14px;
+      line-height:1.6;
+    }
+    .prompt-lab-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:12px;
+      margin-top:12px;
+    }
+    .prompt-lab-card{
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#fbfdff;
+      padding:14px;
+      box-shadow:0 8px 16px rgba(27,61,104,.07);
+    }
+    .prompt-level{
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.2px;
+      color:#1f4f86;
+      margin-bottom:6px;
+      text-transform:uppercase;
+    }
+    .prompt-text{
+      background:#f2f8ff;
+      border:1px solid #d6e7ff;
+      border-radius:8px;
+      padding:10px;
+      color:#27415d;
+      font-size:14px;
+      line-height:1.5;
+      min-height:78px;
+    }
+    .prompt-lab-card button{
+      margin-top:10px;
+      width:100%;
+    }
+    .faq-wrap{
+      margin-top:12px;
+      display:grid;
+      gap:10px;
+    }
+    .faq-item{
+      border:1px solid var(--line);
+      border-radius:12px;
+      overflow:hidden;
+      background:#fff;
+      box-shadow:0 8px 16px rgba(27,61,104,.06);
+    }
+    .faq-question{
+      width:100%;
+      text-align:left;
+      border:none;
+      border-radius:0;
+      background:#f7fbff;
+      color:#1f3f63;
+      padding:12px 14px;
+      font-weight:800;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .faq-answer{
+      padding:0 14px;
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .28s ease, padding .28s ease;
+      color:#2f4b69;
+      line-height:1.65;
+      background:#fff;
+    }
+    .faq-item.open .faq-answer{
+      padding:12px 14px 14px;
+      max-height:220px;
+    }
+    .faq-icon{
+      font-size:16px;
+      font-weight:900;
+      color:var(--brand);
+    }
+    .list{margin:8px 0 0;padding-left:20px;line-height:1.7;color:#2f465f}
+    .workflow{
+      margin-top:10px;
+      display:grid;
+      gap:10px;
+    }
+    .step{
+      border:1px solid var(--line);
+      border-left:5px solid var(--brand);
+      border-radius:10px;
+      padding:12px;
+      background:#fbfdff;
+    }
+    .footer{
+      margin-top:16px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:14px;
+      background:var(--panel);
+      box-shadow:var(--shadow);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      font-size:14px;
+      color:var(--muted);
+    }
+    .footer a{
+      color:var(--brand);
+      text-decoration:none;
+      font-weight:700;
+      margin-right:10px;
+    }
+    .earning-intro{
+      color:var(--muted);
+      margin-top:6px;
+      line-height:1.7;
+    }
+    .earning-grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+    }
+    .earning-card{
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#f7fbff);
+      padding:14px;
+      box-shadow:0 8px 16px rgba(27,61,104,.08);
+      transition:transform .2s ease, box-shadow .2s ease;
+      opacity:0;
+      transform:translateY(10px);
+    }
+    .earning-card.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .earning-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 14px 24px rgba(27,61,104,.14);
+    }
+    .earning-top{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:8px;
+    }
+    .earning-icon{
+      width:32px;
+      height:32px;
+      border-radius:8px;
+      background:#eaf3ff;
+      color:#145091;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:18px;
+      flex:0 0 32px;
+    }
+    .earning-card h3{
+      margin:0;
+      font-size:16px;
+    }
+    .earning-card p{
+      margin:0;
+      line-height:1.65;
+      color:#2f4b69;
+      font-size:14px;
+    }
+    .tips-grid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+    }
+    .tip-card{
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#fbfdff;
+      padding:14px;
+      box-shadow:0 8px 16px rgba(27,61,104,.08);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .tip-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 14px 24px rgba(27,61,104,.14);
+    }
+    .tip-top{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:8px;
+      font-weight:800;
+      color:#1f4f86;
+    }
+    .tip-icon{
+      width:30px;
+      height:30px;
+      border-radius:8px;
+      background:#eaf3ff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:16px;
+    }
+    .game-box{
+      margin-top:12px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#fbfdff;
+      padding:14px;
+      box-shadow:0 8px 16px rgba(27,61,104,.08);
+    }
+    .game-meta{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .score-chip{
+      padding:6px 10px;
+      border-radius:999px;
+      background:#eaf3ff;
+      color:#1b4d84;
+      font-size:12px;
+      font-weight:800;
+    }
+    .bad-prompt{
+      margin:8px 0 12px;
+      border:1px dashed #c8d9f2;
+      border-radius:8px;
+      background:#f5f9ff;
+      padding:10px;
+      color:#294564;
+      font-weight:700;
+    }
+    .game-options{
+      display:grid;
+      gap:8px;
+    }
+    .game-option{
+      text-align:left;
+      border:1px solid #d8e6fb;
+      background:#fff;
+      color:#1f3f63;
+      transition:.2s ease;
+    }
+    .game-option:hover{
+      background:#f1f7ff;
+    }
+    .game-feedback{
+      margin-top:10px;
+      padding:10px;
+      border-radius:8px;
+      font-size:14px;
+      opacity:0;
+      transform:translateY(6px);
+      transition:opacity .25s ease, transform .25s ease;
+    }
+    .game-feedback.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .game-feedback.ok{
+      background:#e9fbf4;
+      color:#176548;
+      border:1px solid #bfead8;
+    }
+    .game-feedback.no{
+      background:#fff4ec;
+      color:#8b4b24;
+      border:1px solid #f3d4bf;
+    }
+    .practice-intro{
+      margin-top:6px;
+      color:var(--muted);
+      line-height:1.7;
+    }
+    .practice-grid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:12px;
+    }
+    .mini-game{
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#f7fbff);
+      padding:14px;
+      box-shadow:0 8px 16px rgba(27,61,104,.08);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .mini-game:hover{
+      transform:translateY(-3px);
+      box-shadow:0 14px 24px rgba(27,61,104,.14);
+    }
+    .mini-game-head{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:8px;
+    }
+    .mini-game-icon{
+      width:32px;
+      height:32px;
+      border-radius:8px;
+      background:#eaf3ff;
+      color:#145091;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:16px;
+      flex:0 0 32px;
+    }
+    .mini-game h3{
+      margin:0;
+      font-size:16px;
+    }
+    .mini-game small{
+      color:var(--muted);
+      display:block;
+      margin-bottom:8px;
+    }
+    .mini-game .actions{
+      margin-top:8px;
+    }
+    .game-question{
+      margin-top:8px;
+      color:#2d4865;
+      font-weight:700;
+    }
+    .game-result{
+      margin-top:10px;
+      border:1px solid #d8e7fb;
+      border-radius:8px;
+      background:#f5f9ff;
+      padding:10px;
+      color:#25415e;
+      font-size:14px;
+      opacity:0;
+      transform:translateY(5px);
+      transition:opacity .25s ease, transform .25s ease;
+    }
+    .game-result.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .workflow-form{
+      display:grid;
+      gap:8px;
+      margin-top:8px;
+    }
+    .workflow-row{
+      display:grid;
+      grid-template-columns:1fr 90px;
+      gap:8px;
+      align-items:center;
+    }
+    .journey-grid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:12px;
+    }
+    .journey-card{
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#f8fbff);
+      padding:14px;
+      box-shadow:0 8px 16px rgba(27,61,104,.08);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .journey-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 14px 24px rgba(27,61,104,.14);
+    }
+    .level-highlight{
+      border:1px solid #cfe1ff;
+      border-radius:10px;
+      background:#f2f8ff;
+      padding:12px;
+      margin-top:8px;
+    }
+    .level-highlight h3{
+      margin:0;
+      color:#1a4a82;
+    }
+    .journey-progress{
+      margin-top:8px;
+    }
+    .progress-track{
+      width:100%;
+      height:12px;
+      border-radius:999px;
+      background:#e8f1ff;
+      overflow:hidden;
+      border:1px solid #d5e6ff;
+    }
+    .progress-fill{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,var(--brand),var(--brand-2));
+      transition:width .35s ease;
+    }
+    .badge-grid{
+      margin-top:10px;
+      display:grid;
+      gap:8px;
+    }
+    .badge-item{
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+      padding:10px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      opacity:.65;
+    }
+    .badge-item.unlocked{
+      opacity:1;
+      border-color:#bfead8;
+      background:#edfbf4;
+    }
+    .badge-icon{
+      width:30px;
+      height:30px;
+      border-radius:8px;
+      background:#eaf3ff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:16px;
+      flex:0 0 30px;
+    }
+    .badge-status{
+      font-size:12px;
+      font-weight:800;
+      margin-top:2px;
+      color:#8a5d00;
+    }
+    .badge-item.unlocked .badge-status{
+      color:#176548;
+    }
+
+    @media (max-width:700px){
+      body{padding:12px}
+      .hero{padding:20px}
+      .hero h1{font-size:30px}
+      .hero-visual{display:none}
+      .sticky-nav{top:4px}
+      .tool-filter{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-visual" aria-hidden="true"></div>
+      <h1>AI Tools Directory</h1>
+      <p>A Beginner Friendly Platform for Discovering and Using AI Tools.</p>
+      <div class="hero-controls">
+        <button type="button" id="themeToggle" aria-label="Toggle dark mode">Toggle Dark Mode</button>
+      </div>
+      <div class="beginner-path">
+        <a href="#learningRoadmap">Beginner Path 1: Roadmap</a>
+        <a href="#promptLearningLab">Beginner Path 2: Prompt Lab</a>
+        <a href="#taskWizard">Beginner Path 3: Task Wizard</a>
+      </div>
+      <nav class="top-nav sticky-nav" id="mainNav">
+        <a href="#dashboard">&#127968; Dashboard</a>
+        <a href="#tools">&#129520; AI Tools</a>
+        <a href="#promptHelper">&#9997; Prompt Helper</a>
+        <a href="#beginnerGuide">&#128216; Beginner Guide</a>
+        <a href="#workflowExamples">&#9881; Workflow</a>
+        <a href="#earnWithAI">&#128176; Earn With AI</a>
+        <a href="#learningGame">&#127918; Practice Zone</a>
+        <a href="#faqSection">&#10067; FAQ</a>
+        <a href="#aiBestPractices">&#9989; Best Practices</a>
+        <a href="#learningJourney">&#127942; Achievements</a>
+      </nav>
+    </header>
+
+    <section class="section" id="dashboard">
+      <div class="section-head">
+        <h2>&#127968; Dashboard (Choose Task)</h2>
+        <span class="pill">Start Here</span>
+      </div>
+      <label for="dashboardTask">Choose your task</label>
+      <select id="dashboardTask" onchange="applyDashboardTask()">
+        <option value="all">Explore All</option>
+        <option value="ideas">Idea / Research</option>
+        <option value="presentation">Presentation</option>
+        <option value="website">Website</option>
+        <option value="writing">Writing</option>
+        <option value="chatbot">Chatbot</option>
+        <option value="image">Image</option>
+        <option value="video">Video</option>
+        <option value="design">Design</option>
+        <option value="code">Code</option>
+      </select>
+      <div id="taskHint" class="mini">Select a task to auto-filter tools and prefill Prompt Helper.</div>
+      <div class="actions">
+        <button class="alt" onclick="goToSection('tools')">Go to Tools</button>
+        <button class="alt" onclick="goToSection('promptHelper')">Go to Prompt Helper</button>
+      </div>
+      <div class="grid-5">
+        <div class="mini"><a href="#dashboard">Dashboard</a><div>Choose your objective.</div></div>
+        <div class="mini"><a href="#tools">AI Tools Directory</a><div>Find tools by task.</div></div>
+        <div class="mini"><a href="#promptHelper">Prompt Helper</a><div>Generate quality prompts.</div></div>
+        <div class="mini"><a href="#beginnerGuide">AI Beginner Guide</a><div>Learn fast with basics.</div></div>
+        <div class="mini"><a href="#workflowExamples">AI Workflow Examples</a><div>Follow practical steps.</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="section-head">
+        <h2>&#129520; AI Tools Directory</h2>
+        <span class="pill">Discover</span>
+      </div>
+      <input type="text" id="search" placeholder="Search AI tools..." onkeyup="searchTools()" aria-label="Search tools by name or description">
+      <div class="tool-filter">
+        <div class="filter-field">
+          <label for="toolCategory">Category</label>
+          <select id="toolCategory" onchange="filterTools(this.value)">
+            <option value="all">All Categories</option>
+            <option value="ideas">Ideas</option>
+            <option value="presentation">Presentation</option>
+            <option value="website">Website</option>
+            <option value="writing">Writing</option>
+            <option value="chatbot">Chatbot</option>
+            <option value="image">Image</option>
+            <option value="video">Video</option>
+            <option value="design">Design</option>
+            <option value="code">Code</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="favoritesToggle">Favorites</label>
+          <button id="favoritesToggle" type="button" class="ghost" onclick="toggleFavoritesView(this)" aria-pressed="false">Favorites: Off</button>
+        </div>
+        <button type="button" class="ghost" onclick="resetToolFilters()">Reset Filters</button>
+      </div>
+      <div id="toolCount" class="tool-count" aria-live="polite"></div>
+
+      <div class="tool-sections">
+        <div class="tool-group" data-group="ideas">
+          <h3 class="group-title">Ideas & Research</h3>
+          <div class="tools">
+            <div class="card ideas" data-tool-id="chatgpt" data-tool-name="ChatGPT" data-prompt-task="research">
+              <div class="card-top"><div class="tool-title"><h3>ChatGPT</h3></div><div><button class="fav-btn" type="button" onclick="toggleFavorite('chatgpt', this)" aria-label="Toggle favorite for ChatGPT">☆</button> <span class="badge">Ideas</span></div></div>
+              <p>AI assistant for ideation, writing and coding.</p>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="card-actions">
+                <a href="https://chat.openai.com" target="_blank" rel="noopener noreferrer">Open Tool</a>
+              </div>
+            </div>
+            <div class="card ideas" data-tool-id="perplexity" data-tool-name="Perplexity AI" data-prompt-task="research">
+              <div class="card-top"><div class="tool-title"><h3>Perplexity AI</h3></div><div><button class="fav-btn" type="button" onclick="toggleFavorite('perplexity', this)" aria-label="Toggle favorite for Perplexity AI">☆</button> <span class="badge">Research</span></div></div>
+              <p>AI search with references and quick summaries.</p>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="card-actions">
+                <a href="https://perplexity.ai" target="_blank" rel="noopener noreferrer">Open Tool</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-group" data-group="chatbot">
+          <h3 class="group-title">Chatbot &amp; Presentation</h3>
+          <div class="tools">
+            <div class="card chatbot" data-tool-id="claude" data-tool-name="Claude AI" data-prompt-task="research">
+              <div class="card-top"><div class="tool-title"><h3>Claude AI</h3></div><div><button class="fav-btn" type="button" onclick="toggleFavorite('claude', this)" aria-label="Toggle favorite for Claude AI">☆</button> <span class="badge">Chatbot</span></div></div>
+              <p>Reasoning assistant for long-form tasks.</p>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="card-actions">
+                <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">Open Tool</a>
+              </div>
+            </div>
+            <div class="card presentation" data-tool-id="slidesai" data-tool-name="SlidesAI" data-prompt-task="presentation">
+              <div class="card-top"><div class="tool-title"><h3>SlidesAI</h3></div><div><button class="fav-btn" type="button" onclick="toggleFavorite('slidesai', this)" aria-label="Toggle favorite for SlidesAI">☆</button> <span class="badge">Presentation</span></div></div>
+              <p>Turns text into presentation slides.</p>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="card-actions">
+                <a href="https://slidesai.io" target="_blank" rel="noopener noreferrer">Open Tool</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-group" data-group="website">
+          <h3 class="group-title">Website &amp; Writing</h3>
+          <div class="tools">
+            <div class="card website" data-tool-id="framer" data-tool-name="Framer AI" data-prompt-task="writing">
+              <div class="card-top"><div class="tool-title"><h3>Framer AI</h3></div><div><button class="fav-btn" type="button" onclick="toggleFavorite('framer', this)" aria-label="Toggle favorite for Framer AI">☆</button> <span class="badge">Website</span></div></div>
+              <p>Create websites quickly from prompts.</p>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="card-actions">
+                <a href="https://framer.com" target="_blank" rel="noopener noreferrer">Open Tool</a>
+              </div>
+            </div>
+            <div class="card writing" data-tool-id="writesonic" data-tool-name="Writesonic" data-prompt-task="writing">
+              <div class="card-top"><div class="tool-title"><h3>Writesonic</h3></div><div><button class="fav-btn" type="button" onclick="toggleFavorite('writesonic', this)" aria-label="Toggle favorite for Writesonic">☆</button> <span class="badge">Writing</span></div></div>
+              <p>Blog and marketing content generation.</p>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="card-actions">
+                <a href="https://writesonic.com" target="_blank" rel="noopener noreferrer">Open Tool</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-group" data-group="image">
+          <h3 class="group-title">Image &amp; Video</h3>
+          <div class="tools">
+            <div class="card image" data-tool-id="bingimage" data-tool-name="Bing Image Creator" data-prompt-task="image">
+              <div class="card-top"><div class="tool-title"><h3>Bing Image Creator</h3></div><div><button class="fav-btn" type="button" onclick="toggleFavorite('bingimage', this)" aria-label="Toggle favorite for Bing Image Creator">☆</button> <span class="badge">Image</span></div></div>
+              <p>Generate images from text prompts.</p>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="card-actions">
+                <a href="https://bing.com/images/create" target="_blank" rel="noopener noreferrer">Open Tool</a>
+              </div>
+            </div>
+            <div class="card video" data-tool-id="synthesia" data-tool-name="Synthesia" data-prompt-task="writing">
+              <div class="card-top"><div class="tool-title"><h3>Synthesia</h3></div><div><button class="fav-btn" type="button" onclick="toggleFavorite('synthesia', this)" aria-label="Toggle favorite for Synthesia">☆</button> <span class="badge">Video</span></div></div>
+              <p>AI avatar video creation platform.</p>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="card-actions">
+                <a href="https://synthesia.io" target="_blank" rel="noopener noreferrer">Open Tool</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-group" data-group="design">
+          <h3 class="group-title">Design &amp; Coding</h3>
+          <div class="tools">
+            <div class="card design" data-tool-id="looka" data-tool-name="Looka" data-prompt-task="image">
+              <div class="card-top"><div class="tool-title"><h3>Looka</h3></div><div><button class="fav-btn" type="button" onclick="toggleFavorite('looka', this)" aria-label="Toggle favorite for Looka">☆</button> <span class="badge">Design</span></div></div>
+              <p>Logo and brand asset generation.</p>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="card-actions">
+                <a href="https://looka.com" target="_blank" rel="noopener noreferrer">Open Tool</a>
+              </div>
+            </div>
+            <div class="card code" data-tool-id="codeium" data-tool-name="Codeium" data-prompt-task="coding">
+              <div class="card-top"><div class="tool-title"><h3>Codeium</h3></div><div><button class="fav-btn" type="button" onclick="toggleFavorite('codeium', this)" aria-label="Toggle favorite for Codeium">☆</button> <span class="badge">Code</span></div></div>
+              <p>AI coding assistant for developers.</p>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="card-actions">
+                <a href="https://codeium.com" target="_blank" rel="noopener noreferrer">Open Tool</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="promptHelper">
+      <div class="section-head">
+        <h2>&#9997; Prompt Helper</h2>
+        <span class="pill">Create</span>
+      </div>
+      <label for="userType">User Type</label>
+      <select id="userType">
+        <option value="student">Student</option>
+        <option value="developer">Developer</option>
+        <option value="designer">Designer</option>
+        <option value="researcher">Researcher</option>
+        <option value="creator">Content Creator</option>
+      </select>
+
+      <label for="task">Task Category</label>
+      <select id="task">
+        <option value="presentation">Presentation</option>
+        <option value="coding">Coding</option>
+        <option value="writing">Writing</option>
+        <option value="research">Research</option>
+        <option value="image">Image Generation</option>
+      </select>
+
+      <label for="level">Prompt Level</label>
+      <select id="level">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+
+      <label for="count">Number of Prompts</label>
+      <select id="count">
+        <option value="1">1 Prompt</option>
+        <option value="3">3 Prompts</option>
+        <option value="5">5 Prompts</option>
+      </select>
+
+      <label for="topic">Topic</label>
+      <input type="text" id="topic" placeholder="Enter topic">
+
+      <div class="actions">
+        <button onclick="generatePrompt()">Generate Prompts</button>
+        <button class="alt" onclick="copyPrompt()">Copy Prompts</button>
+      </div>
+      <div id="result"></div>
+    </section>
+
+    <section class="section" id="taskWizard">
+      <div class="section-head">
+        <h2>AI Task Wizard</h2>
+        <span class="pill">Plan</span>
+      </div>
+      <p class="wizard-sub">Pick a task and get a beginner-friendly AI workflow with the right tools in order.</p>
+
+      <div class="wizard-controls">
+        <label for="wizardTask">Choose a task</label>
+        <select id="wizardTask" aria-label="Choose a task for AI Task Wizard">
+          <option value="">Select task</option>
+          <option value="presentation">Create Presentation</option>
+          <option value="assignment">Write Assignment</option>
+          <option value="website">Build Website</option>
+          <option value="images">Generate Images</option>
+          <option value="coding">Coding Help</option>
+        </select>
+      </div>
+
+      <div id="wizardSteps" class="wizard-steps">
+        <div class="wizard-empty">Select a task to see step-by-step workflow.</div>
+      </div>
+    </section>
+
+    <section class="section" id="learningRoadmap">
+      <div class="section-head">
+        <h2>AI Learning Roadmap</h2>
+        <span class="pill">Roadmap</span>
+      </div>
+      <p class="wizard-sub">Dear Learner, follow this simple path to build confidence while learning AI tools step by step.</p>
+      <div class="roadmap-grid">
+        <article class="roadmap-card">
+          <span class="step-tag">Step 1</span>
+          <h3>Learn Prompt Writing</h3>
+          <p>Dear Learner, start by writing clear prompts with context, goals, and output format so AI understands your request correctly.</p>
+        </article>
+        <article class="roadmap-card">
+          <span class="step-tag">Step 2</span>
+          <h3>Use AI for Writing and Research</h3>
+          <p>Dear Learner, use AI to collect ideas, summarize topics, and draft content while always reviewing facts before final use.</p>
+        </article>
+        <article class="roadmap-card">
+          <span class="step-tag">Step 3</span>
+          <h3>Use AI for Presentations and Design</h3>
+          <p>Dear Learner, turn your ideas into slides, images, and polished visuals with AI tools for better communication.</p>
+        </article>
+        <article class="roadmap-card">
+          <span class="step-tag">Step 4</span>
+          <h3>Use AI for Coding and Automation</h3>
+          <p>Dear Learner, ask AI to explain logic, generate starter code, and automate repetitive tasks with careful testing.</p>
+        </article>
+        <article class="roadmap-card">
+          <span class="step-tag">Step 5</span>
+          <h3>Build AI-based Projects</h3>
+          <p>Dear Learner, combine your skills into small projects such as chatbots, smart websites, or automated workflows.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="promptLearningLab">
+      <div class="section-head">
+        <h2>Prompt Learning Lab</h2>
+        <span class="pill">Practice</span>
+      </div>
+      <p class="wizard-sub">Dear Learner, explore these sample prompts and copy any prompt with one click to start practicing immediately.</p>
+      <div class="prompt-lab-grid">
+        <article class="prompt-lab-card">
+          <div class="prompt-level">Beginner Prompt Example</div>
+          <div class="prompt-text" id="promptBeginner">Write a short story about a robot exploring Mars.</div>
+          <button class="alt" onclick="copyLabPrompt('promptBeginner')">Copy Prompt</button>
+        </article>
+        <article class="prompt-lab-card">
+          <div class="prompt-level">Intermediate Prompt Example</div>
+          <div class="prompt-text" id="promptIntermediate">Write a 500-word blog explaining the future of artificial intelligence.</div>
+          <button class="alt" onclick="copyLabPrompt('promptIntermediate')">Copy Prompt</button>
+        </article>
+        <article class="prompt-lab-card">
+          <div class="prompt-level">Advanced Prompt Example</div>
+          <div class="prompt-text" id="promptAdvanced">Create HTML and CSS code for a personal portfolio website.</div>
+          <button class="alt" onclick="copyLabPrompt('promptAdvanced')">Copy Prompt</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="faqSection">
+      <div class="section-head">
+        <h2>&#10067; Common Questions About AI (FAQ)</h2>
+        <span class="pill">FAQ</span>
+      </div>
+      <div class="faq-wrap">
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            Will AI replace human jobs?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">Dear Learner, AI may automate some repetitive tasks, but human creativity, empathy, and decision-making are still highly valuable in most careers.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            What new jobs will AI create?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">Dear Learner, AI is creating opportunities like prompt engineer, AI trainer, AI product manager, automation specialist, and responsible AI analyst.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            What is the future scope of AI?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">Dear learner, the future scope of AI is very broad, including healthcare, education, business automation, design, software development, and research support.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            Do students need coding knowledge to use AI tools?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">Dear learner, many AI tools can be used without coding, and students can still gain great benefits by learning prompt writing and tool workflows first.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            Can AI make mistakes?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">Dear learner, yes, AI can make mistakes or produce incomplete information, so it is always helpful to verify important outputs before using them.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beginnerGuide">
+      <div class="section-head">
+        <h2>&#128216; AI Beginner Guide</h2>
+        <span class="pill">Learn</span>
+      </div>
+      <ul class="list">
+        <li>Start with one clear goal: research, writing, coding, or presentation.</li>
+        <li>Use structured prompts: context + objective + output format + constraints.</li>
+        <li>Validate factual output before publishing or submitting.</li>
+        <li>Use only a few tools consistently and build a repeatable workflow.</li>
+        <li>Store your best prompts and outputs in notes for reuse.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="workflowExamples">
+      <div class="section-head">
+        <h2>&#9881; AI Workflow Examples</h2>
+        <span class="pill">Execute</span>
+      </div>
+      <div class="workflow">
+        <div class="step"><strong>Presentation Workflow:</strong> research topic -> prompt for slide outline -> generate deck -> add speaker notes.</div>
+        <div class="step"><strong>Writing Workflow:</strong> collect ideas -> generate long-form prompt -> draft -> edit -> final publish version.</div>
+        <div class="step"><strong>Coding Workflow:</strong> define requirements -> architecture prompt -> code + tests -> debug -> document.</div>
+      </div>
+    </section>
+
+
+
+    <section class="section" id="learningGame">
+      <div class="section-head">
+        <h2>&#127918; AI Practice Zone - Learn AI Through Games</h2>
+        <span class="pill">Interactive</span>
+      </div>
+      <p class="practice-intro">Dear learner, practicing is one of the best ways to understand how AI tools work. Try these small interactive challenges to improve your prompt writing and AI tool knowledge.</p>
+
+      <div class="practice-grid">
+        <article class="mini-game">
+          <div class="mini-game-head"><span class="mini-game-icon">🧠</span><h3>Game 1: Prompt Improvement Game</h3></div>
+          <small>Dear learner, choose the clearer prompt to help AI produce better output.</small>
+          <div class="game-meta">
+            <div id="pGameProgress">Question 1 of 5</div>
+            <div class="score-chip" id="pGameScore">Score: 0</div>
+          </div>
+          <div><strong>Bad Prompt:</strong></div>
+          <div class="bad-prompt" id="pBadPrompt">write essay</div>
+          <div class="game-options" id="pGameOptions"></div>
+          <div class="game-feedback" id="pGameFeedback"></div>
+          <div class="actions">
+            <button class="alt" id="pGameNextBtn" type="button">Next Question</button>
+          </div>
+        </article>
+
+        <article class="mini-game">
+          <div class="mini-game-head"><span class="mini-game-icon">🧩</span><h3>Game 2: AI Tool Matching Game</h3></div>
+          <small>Dear learner, match each task with the most suitable AI tool.</small>
+          <div class="game-meta">
+            <div id="mGameTask">Task: Generate an image</div>
+            <div class="score-chip" id="mGameScore">Score: 0</div>
+          </div>
+          <div class="game-options" id="mGameOptions"></div>
+          <div class="game-feedback" id="mGameFeedback"></div>
+          <div class="actions">
+            <button class="alt" id="mGameNextBtn" type="button">Next Task</button>
+          </div>
+        </article>
+
+        <article class="mini-game">
+          <div class="mini-game-head"><span class="mini-game-icon">❓</span><h3>Game 3: AI Quiz Challenge</h3></div>
+          <small>Dear learner, test your basic AI knowledge with quick MCQ questions.</small>
+          <div class="game-meta">
+            <div id="qGameProgress">Question 1 of 5</div>
+            <div class="score-chip" id="qGameScore">Score: 0</div>
+          </div>
+          <div class="game-question" id="qGameQuestion">Question text</div>
+          <div class="game-options" id="qGameOptions"></div>
+          <div class="game-feedback" id="qGameFeedback"></div>
+          <div class="actions">
+            <button class="alt" id="qGameNextBtn" type="button">Next Question</button>
+          </div>
+          <div class="game-result" id="qGameResult"></div>
+        </article>
+
+        <article class="mini-game">
+          <div class="mini-game-head"><span class="mini-game-icon">🔁</span><h3>Game 4: AI Workflow Game</h3></div>
+          <small>Dear learner, arrange tools in the best order to complete a presentation workflow.</small>
+          <div class="workflow-form">
+            <div class="workflow-row"><label for="wfStep1">ChatGPT - Generate content</label><select id="wfStep1"><option value="">Order</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+            <div class="workflow-row"><label for="wfStep2">Leonardo AI - Generate images</label><select id="wfStep2"><option value="">Order</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+            <div class="workflow-row"><label for="wfStep3">Gamma AI - Create slides</label><select id="wfStep3"><option value="">Order</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+            <div class="workflow-row"><label for="wfStep4">Canva - Final design</label><select id="wfStep4"><option value="">Order</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+          </div>
+          <div class="actions">
+            <button type="button" id="wfCheckBtn">Check Workflow</button>
+          </div>
+          <div class="game-feedback" id="wfFeedback"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="learningJourney">
+      <div class="section-head">
+        <h2>&#127942; Your AI Learning Journey - Progress & Achievements</h2>
+        <span class="pill">Gamification</span>
+      </div>
+      <p class="practice-intro">Dear learner, as you practice using AI tools and complete learning challenges, you will earn points, unlock badges, and progress through different AI skill levels.</p>
+
+      <div class="journey-grid">
+        <article class="journey-card">
+          <h3>AI Skill Levels</h3>
+          <div class="level-highlight">
+            <h3 id="journeyLevelName">Beginner Explorer 🌱</h3>
+            <p id="journeyLevelMsg">Dear learner, you are currently at the <strong>Beginner Explorer</strong> level. Continue practicing to reach the next level.</p>
+          </div>
+        </article>
+
+        <article class="journey-card">
+          <h3>Progress Tracker</h3>
+          <div class="journey-progress">
+            <div><strong>AI Skill Progress</strong> <span id="journeyProgressText">0% Completed</span></div>
+            <div class="progress-track"><div class="progress-fill" id="journeyProgressFill"></div></div>
+            <p id="journeyProgressMsg">Dear learner, you are making great progress in your AI learning journey.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="journey-grid">
+        <article class="journey-card">
+          <h3>Achievement Badges</h3>
+          <div class="badge-grid">
+            <div class="badge-item" data-badge="promptBeginner">
+              <div class="badge-icon">📝</div>
+              <div><strong>Prompt Beginner</strong><div>Unlocked after completing the first prompt game.</div><div class="badge-status">Locked</div></div>
+            </div>
+            <div class="badge-item" data-badge="promptExpert">
+              <div class="badge-icon">🏅</div>
+              <div><strong>Prompt Expert</strong><div>Unlocked after answering 5 prompt questions correctly.</div><div class="badge-status">Locked</div></div>
+            </div>
+            <div class="badge-item" data-badge="toolExplorer">
+              <div class="badge-icon">🧭</div>
+              <div><strong>AI Tool Explorer</strong><div>Unlocked after completing the AI Tool Matching Game.</div><div class="badge-status">Locked</div></div>
+            </div>
+            <div class="badge-item" data-badge="aiChallenger">
+              <div class="badge-icon">⚔️</div>
+              <div><strong>AI Challenger</strong><div>Unlocked after finishing the AI Quiz Challenge.</div><div class="badge-status">Locked</div></div>
+            </div>
+            <div class="badge-item" data-badge="aiMaster">
+              <div class="badge-icon">🏆</div>
+              <div><strong>AI Master</strong><div>Unlocked after scoring above 85 points.</div><div class="badge-status">Locked</div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="journey-card">
+          <h3>Today's AI Challenge</h3>
+          <p>Dear learner, improve this prompt:</p>
+          <div class="bad-prompt">"write blog"</div>
+          <p>Better prompt example:</p>
+          <div class="prompt-text" id="dailyAnswerKey">Write a 600-word blog explaining how artificial intelligence helps students learn faster.</div>
+          <label for="dailyInput">Your improved prompt</label>
+          <textarea id="dailyInput" rows="3" placeholder="Dear learner, write your improved prompt here..."></textarea>
+          <div class="actions">
+            <button type="button" id="dailyCheckBtn">Check Answer</button>
+          </div>
+          <div class="game-feedback" id="dailyFeedback"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="aiBestPractices">
+      <div class="section-head">
+        <h2>&#9989; Things to Remember When Using AI</h2>
+        <span class="pill">Best Practices</span>
+      </div>
+      <div class="tips-grid">
+        <article class="tip-card">
+          <div class="tip-top"><span class="tip-icon">✅</span><span>Verify Information</span></div>
+          <p>Dear learner, always verify AI-generated information using trusted sources before using it in academic or professional work.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-top"><span class="tip-icon">✍️</span><span>Write Clear Prompts</span></div>
+          <p>Dear learner, clear and detailed prompts help AI understand your goal and provide more relevant and useful responses.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-top"><span class="tip-icon">🔒</span><span>Protect Privacy</span></div>
+          <p>Dear learner, avoid sharing personal, financial, or sensitive information with AI tools to stay safe online.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-top"><span class="tip-icon">⚖️</span><span>Use AI Responsibly</span></div>
+          <p>Dear learner, use AI ethically by respecting originality, avoiding harmful use, and giving proper credit when needed.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-top"><span class="tip-icon">💡</span><span>Combine AI with Creativity</span></div>
+          <p>Dear learner, your creativity and critical thinking are important, so use AI as a helper rather than a replacement for your ideas.</p>
+        </article>
+      </div>
+    </section>
+
+
+
+    <section class="section" id="earnWithAI">
+      <div class="section-head">
+        <h2>&#128176; Ways to Earn Using AI</h2>
+        <span class="pill">Opportunities</span>
+      </div>
+      <p class="earning-intro">Dear learner, by learning how to use AI tools effectively, you can explore different opportunities such as content writing, graphic design, website creation, and freelancing. Dear learner, AI tools can help you build practical digital skills and create meaningful earning opportunities in today’s digital world.</p>
+
+      <div class="earning-grid" id="earningGrid">
+        <article class="earning-card">
+          <div class="earning-top"><span class="earning-icon">✍️</span><h3>AI Content Writing</h3></div>
+          <p>Dear learner, AI tools can support you in creating blog posts, website content, and social media captions faster and with better structure.</p>
+        </article>
+        <article class="earning-card">
+          <div class="earning-top"><span class="earning-icon">🎨</span><h3>AI Graphic Design</h3></div>
+          <p>Dear learner, AI design tools can help you create logos, posters, and social media graphics for personal projects and client work.</p>
+        </article>
+        <article class="earning-card">
+          <div class="earning-top"><span class="earning-icon">🌐</span><h3>AI Website Creation</h3></div>
+          <p>Dear learner, AI website tools can help you build simple portfolio sites and landing pages for individuals, students, and small businesses.</p>
+        </article>
+        <article class="earning-card">
+          <div class="earning-top"><span class="earning-icon">🎬</span><h3>AI Video Creation</h3></div>
+          <p>Dear learner, AI video tools can convert scripts and ideas into engaging videos for YouTube channels, marketing campaigns, and tutorials.</p>
+        </article>
+        <article class="earning-card">
+          <div class="earning-top"><span class="earning-icon">📱</span><h3>Social Media Content Creation</h3></div>
+          <p>Dear learner, AI can help you plan and create high-quality social media posts that businesses use to improve audience engagement.</p>
+        </article>
+        <article class="earning-card">
+          <div class="earning-top"><span class="earning-icon">🛍️</span><h3>Product Description Writing</h3></div>
+          <p>Dear learner, e-commerce stores need clear product descriptions, and AI tools can help you write compelling product copy quickly.</p>
+        </article>
+        <article class="earning-card">
+          <div class="earning-top"><span class="earning-icon">🎓</span><h3>Teaching AI Tools</h3></div>
+          <p>Dear learner, you can teach others by creating beginner tutorials, short lessons, and practical demos about useful AI tools.</p>
+        </article>
+        <article class="earning-card">
+          <div class="earning-top"><span class="earning-icon">📄</span><h3>Resume and Cover Letter Writing</h3></div>
+          <p>Dear learner, AI tools can help you prepare professional resumes and cover letters as a service for students and job seekers.</p>
+        </article>
+        <article class="earning-card">
+          <div class="earning-top"><span class="earning-icon">🔎</span><h3>AI Research Assistance</h3></div>
+          <p>Dear learner, AI can summarize research materials and produce key insights that are useful for creators, students, and professionals.</p>
+        </article>
+        <article class="earning-card">
+          <div class="earning-top"><span class="earning-icon">💼</span><h3>Freelancing Using AI Skills</h3></div>
+          <p>Dear learner, by combining AI skills with your creativity, you can offer writing, design, coding, and research services on freelancing platforms.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>AI Tools Directory &bull; Version 1.2 &bull; Updated March 6, 2026</div>
+      <div>
+        <a href="#dashboard">Home</a>
+        <a href="#faqSection">FAQ</a>
+
+      </div>
+    </footer>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const FAVORITES_KEY = "ai_hub_favorites";
+    const THEME_KEY = "ai_hub_theme";
+    const JOURNEY_KEY = "ai_hub_learning_journey";
+    let activeToolCategory = "all";
+    let favoritesOnly = false;
+    const TOOL_LOGOS_BY_ID = {
+      chatgpt: "https://logo.clearbit.com/openai.com",
+      perplexity: "https://logo.clearbit.com/perplexity.ai",
+      claude: "https://logo.clearbit.com/anthropic.com",
+      slidesai: "https://logo.clearbit.com/slidesai.io",
+      framer: "https://logo.clearbit.com/framer.com",
+      writesonic: "https://logo.clearbit.com/writesonic.com",
+      bingimage: "https://logo.clearbit.com/bing.com",
+      synthesia: "https://logo.clearbit.com/synthesia.io",
+      looka: "https://logo.clearbit.com/looka.com",
+      codeium: "https://logo.clearbit.com/codeium.com"
+    };
+
+    function getFaviconLogo(url){
+      try{
+        const parsedUrl = new URL(url);
+        return "https://www.google.com/s2/favicons?sz=128&domain_url=" + encodeURIComponent(parsedUrl.origin);
+      }catch(_e){
+        return "https://www.google.com/s2/favicons?sz=128&domain_url=example.com";
+      }
+    }
+
+    function getCardToolUrl(card){
+      const link = card.querySelector(".card-actions a[href]");
+      return link ? link.getAttribute("href") || "" : "";
+    }
+
+    function getCardLogo(card){
+      const toolId = String(card.dataset.toolId || "").toLowerCase().trim();
+      if(toolId && TOOL_LOGOS_BY_ID[toolId]){
+        return TOOL_LOGOS_BY_ID[toolId];
+      }
+      try{
+        const parsedUrl = new URL(getCardToolUrl(card));
+        return "https://logo.clearbit.com/" + parsedUrl.hostname;
+      }catch(_e){
+        return "https://logo.clearbit.com/openai.com";
+      }
+    }
+
+    function initToolLogos(){
+      const cards = document.querySelectorAll(".card[data-tool-id]");
+      cards.forEach(function(card){
+        const titleWrap = card.querySelector(".tool-title");
+        if(!titleWrap || titleWrap.querySelector(".tool-logo")) return;
+
+        const label = (card.dataset.toolName || "").trim() || "AI Tool";
+        const primaryLogo = getCardLogo(card);
+        const fallbackLogo = getFaviconLogo(getCardToolUrl(card));
+        const img = document.createElement("img");
+
+        img.className = "tool-logo";
+        img.alt = label + " logo";
+        img.loading = "lazy";
+        img.src = primaryLogo;
+        img.addEventListener("error", function(){
+          if(img.dataset.fallbackApplied === "1") return;
+          img.dataset.fallbackApplied = "1";
+          img.src = fallbackLogo;
+        });
+
+        titleWrap.prepend(img);
+      });
+    }
+
+    function goToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:"smooth"});
+    }
+
+    function applyDashboardTask(){
+      const selected = document.getElementById("dashboardTask").value;
+      const hint = document.getElementById("taskHint");
+      const taskMap = {
+        all: "Explore all tools and then generate prompts based on your final task.",
+        ideas: "Use chat/search tools for ideation, then convert insights into prompts.",
+        presentation: "Filter presentation tools and create slide-by-slide prompts.",
+        website: "Use website builders and generate layout + copy prompts.",
+        writing: "Use writing tools and prompts for outline, draft, and editing.",
+        chatbot: "Compare chatbot responses and collect best answers in notes.",
+        image: "Generate rich prompts with style, lighting, and composition.",
+        video: "Create script prompts, then scene prompts, then build videos.",
+        design: "Build brand direction prompts and iterate with constraints.",
+        code: "Create architecture + implementation + testing prompts."
+      };
+      hint.textContent = taskMap[selected];
+      favoritesOnly = false;
+      const favoritesToggle = document.getElementById("favoritesToggle");
+      if(favoritesToggle){
+        favoritesToggle.textContent = "Favorites: Off";
+        favoritesToggle.setAttribute("aria-pressed", "false");
+        favoritesToggle.classList.remove("alt");
+        favoritesToggle.classList.add("ghost");
+      }
+      filterTools(selected === "all" ? "all" : selected);
+
+      const promptTaskMap = {
+        ideas: "research",
+        presentation: "presentation",
+        website: "writing",
+        writing: "writing",
+        chatbot: "research",
+        image: "image",
+        video: "writing",
+        design: "image",
+        code: "coding"
+      };
+      if(promptTaskMap[selected]){
+        document.getElementById("task").value = promptTaskMap[selected];
+      }
+    }
+
+    function searchTools(){
+      applyToolFilters();
+    }
+
+    function filterTools(category){
+      activeToolCategory = category || "all";
+      const select = document.getElementById("toolCategory");
+      if(select && select.value !== activeToolCategory){
+        select.value = activeToolCategory;
+      }
+      applyToolFilters();
+    }
+
+    function toggleFavoritesView(buttonEl){
+      favoritesOnly = !favoritesOnly;
+      if(buttonEl){
+        buttonEl.textContent = favoritesOnly ? "Favorites: On" : "Favorites: Off";
+        buttonEl.setAttribute("aria-pressed", favoritesOnly ? "true" : "false");
+        buttonEl.classList.toggle("alt", favoritesOnly);
+        buttonEl.classList.toggle("ghost", !favoritesOnly);
+      }
+      applyToolFilters();
+    }
+
+    function resetToolFilters(){
+      activeToolCategory = "all";
+      favoritesOnly = false;
+      const search = document.getElementById("search");
+      const select = document.getElementById("toolCategory");
+      const button = document.getElementById("favoritesToggle");
+      if(search) search.value = "";
+      if(select) select.value = "all";
+      if(button){
+        button.textContent = "Favorites: Off";
+        button.setAttribute("aria-pressed", "false");
+        button.classList.remove("alt");
+        button.classList.add("ghost");
+      }
+      applyToolFilters();
+    }
+
+    function applyToolFilters(){
+      const input = (document.getElementById("search").value || "").toLowerCase().trim();
+      const cards = Array.from(document.querySelectorAll(".tool-group .card"));
+      const favorites = getFavorites();
+
+      cards.forEach(function(card){
+        const title = ((card.querySelector(".tool-title h3") || {}).innerText || "").toLowerCase();
+        const desc = ((card.querySelector("p") || {}).innerText || "").toLowerCase();
+        const matchesSearch = !input || title.includes(input) || desc.includes(input);
+        const matchesCategory = activeToolCategory === "all" || card.classList.contains(activeToolCategory);
+        const matchesFavorites = !favoritesOnly || favorites.includes(card.dataset.toolId);
+        card.style.display = (matchesSearch && matchesCategory && matchesFavorites) ? "" : "none";
+      });
+
+      updateToolGroupVisibility();
+      updateToolCount();
+    }
+
+    function updateToolCount(){
+      const allCards = Array.from(document.querySelectorAll(".tool-group .card"));
+      const visibleCards = allCards.filter(function(card){
+        return card.style.display !== "none";
+      });
+      const toolCount = document.getElementById("toolCount");
+      if(toolCount){
+        toolCount.textContent = "Showing " + visibleCards.length + " of " + allCards.length + " tools";
+      }
+    }
+
+    function updateToolGroupVisibility(){
+      const groups = document.querySelectorAll(".tool-group");
+      groups.forEach(function(group){
+        const visible = Array.from(group.querySelectorAll(".card")).some(function(card){
+          return card.style.display !== "none";
+        });
+        group.style.display = visible ? "block" : "none";
+      });
+    }
+
+    function getFavorites(){
+      const raw = localStorage.getItem(FAVORITES_KEY);
+      if(!raw) return [];
+      try{
+        return JSON.parse(raw);
+      }catch(_e){
+        return [];
+      }
+    }
+
+    function saveFavorites(list){
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(list));
+    }
+
+    function toggleFavorite(toolId, buttonEl){
+      const favorites = getFavorites();
+      const idx = favorites.indexOf(toolId);
+      if(idx >= 0){
+        favorites.splice(idx, 1);
+      }else{
+        favorites.push(toolId);
+      }
+      saveFavorites(favorites);
+      applyFavoriteUI(buttonEl, favorites.includes(toolId));
+      applyToolFilters();
+    }
+
+    function applyFavoriteUI_Legacy(buttonEl, isFavorite){
+      if(!buttonEl) return;
+      buttonEl.classList.toggle("active", isFavorite);
+      buttonEl.textContent = isFavorite ? "★" : "☆";
+      buttonEl.setAttribute("aria-pressed", isFavorite ? "true" : "false");
+    }
+
+    function initFavorites(){
+      const favorites = getFavorites();
+      document.querySelectorAll(".card .fav-btn").forEach(function(btn){
+        const card = btn.closest(".card");
+        if(!card) return;
+        const id = card.dataset.toolId;
+        applyFavoriteUI(btn, favorites.includes(id));
+      });
+    }
+
+    function applyFavoriteUI(buttonEl, isFavorite){
+      if(!buttonEl) return;
+      buttonEl.classList.toggle("active", isFavorite);
+      buttonEl.textContent = isFavorite ? String.fromCharCode(9733) : String.fromCharCode(9734);
+      buttonEl.setAttribute("aria-pressed", isFavorite ? "true" : "false");
+    }
+
+    function useToolInPromptHelper(buttonEl){
+      const card = buttonEl.closest(".card");
+      if(!card) return;
+      const task = card.dataset.promptTask || "research";
+      const topic = card.dataset.toolName || "";
+      const taskSelect = document.getElementById("task");
+      const topicInput = document.getElementById("topic");
+      if(taskSelect) taskSelect.value = task;
+      if(topicInput) topicInput.value = topic + " workflow for beginners";
+      goToSection("promptHelper");
+    }
+
+    function generatePrompt(){
+      const user = document.getElementById("userType").value;
+      const task = document.getElementById("task").value;
+      const level = document.getElementById("level").value;
+      const count = parseInt(document.getElementById("count").value, 10);
+      const topic = document.getElementById("topic").value.trim();
+      const result = document.getElementById("result");
+      result.innerHTML = "";
+
+      if(topic === ""){
+        alert("Please enter topic.");
+        return;
+      }
+
+      for(let i=1;i<=count;i++){
+        const prompt = buildPrompt(user, task, level, topic, i, count);
+        const box = document.createElement("div");
+        box.className = "promptBox";
+        box.textContent = i + ". " + prompt;
+        result.appendChild(box);
+      }
+    }
+
+    function buildPrompt(user, task, level, topic, index, count){
+      const toneByUser = {
+        student: "Explain clearly with beginner-friendly examples.",
+        developer: "Use precise technical language and implementation depth.",
+        designer: "Focus on visual quality, composition, and user experience.",
+        researcher: "Use evidence-based structure and explicit assumptions.",
+        creator: "Optimize for audience engagement and shareability."
+      };
+      const depthByLevel = {
+        beginner: "Keep it practical. Include one quick checklist and one example.",
+        intermediate: "Include framework, trade-offs, and execution plan.",
+        advanced: "Include constraints, metrics, validation criteria, and quality rubric."
+      };
+      const taskByType = {
+        presentation: "Create slide outline, speaker notes, and visual direction.",
+        coding: "Provide architecture, pseudocode, implementation, test plan, and edge cases.",
+        writing: "Provide headline options, outline, draft, rewrite pass, and polished version.",
+        research: "Provide research questions, method, key findings, risks, and recommendations.",
+        image: "Provide style, composition, lighting, camera terms, negative prompts, and refinements."
+      };
+      const advancedVariations = [
+        "Use first-principles reasoning and break into phases.",
+        "Compare 3 approaches and justify the best.",
+        "Include common failure modes and prevention.",
+        "Add a checklist with score out of 10.",
+        "Return output in reusable template format."
+      ];
+      const standardVariations = [
+        "Include concrete examples.",
+        "Include practical steps.",
+        "Include mistakes to avoid.",
+        "Include quick review checklist.",
+        "Include concise summary."
+      ];
+      const pool = (level === "advanced" || count === 5) ? advancedVariations : standardVariations;
+      const variation = pool[(index - 1) % pool.length];
+      return "You are an expert assistant. Task: " + task + ". Topic: " + topic + ". Target user: " + user + ". " +
+        toneByUser[user] + " " + taskByType[task] + " " + depthByLevel[level] +
+        " Output must be specific and immediately usable. " + variation;
+    }
+
+    function copyPrompt(){
+      const result = document.getElementById("result").innerText.trim();
+      if(!result){
+        alert("No prompt generated yet.");
+        return;
+      }
+      navigator.clipboard.writeText(result).then(function(){
+        alert("Prompts copied.");
+      });
+    }
+
+    // AI Task Wizard workflow data.
+    // Easy to edit: add more tasks or steps here only.
+    const WIZARD_WORKFLOWS = {
+      presentation: [
+        { title: "Generate Content", tool: "ChatGPT", icon: "💬", url: "https://chat.openai.com", description: "Use ChatGPT to generate presentation text and key talking points." },
+        { title: "Generate Images", tool: "Leonardo AI", icon: "🎨", url: "https://leonardo.ai", description: "Create visuals and illustrations for slide storytelling." },
+        { title: "Create Slides", tool: "Gamma AI", icon: "🖼️", url: "https://gamma.app", description: "Convert your content into a structured deck automatically." },
+        { title: "Final Design", tool: "Canva AI", icon: "✨", url: "https://www.canva.com", description: "Refine layout, branding, and visual consistency before presenting." }
+      ],
+      assignment: [
+        { title: "Understand Topic", tool: "Perplexity AI", icon: "🔎", url: "https://perplexity.ai", description: "Collect verified facts, references, and core concepts quickly." },
+        { title: "Draft Structure", tool: "ChatGPT", icon: "🧠", url: "https://chat.openai.com", description: "Generate assignment outline with intro, body, and conclusion." },
+        { title: "Improve Writing", tool: "Writesonic", icon: "✍️", url: "https://writesonic.com", description: "Rewrite paragraphs for clarity, flow, and grammar quality." },
+        { title: "Final Review", tool: "Grammarly", icon: "✅", url: "https://www.grammarly.com", description: "Fix language issues and polish final submission tone." }
+      ],
+      website: [
+        { title: "Plan Site Content", tool: "ChatGPT", icon: "📝", url: "https://chat.openai.com", description: "Generate homepage copy, sections, and call-to-action text." },
+        { title: "Build Layout", tool: "Framer AI", icon: "🧩", url: "https://framer.com", description: "Create a website layout quickly using AI-assisted design." },
+        { title: "Generate Assets", tool: "Bing Image Creator", icon: "🖌️", url: "https://bing.com/images/create", description: "Produce hero images and supporting visuals for pages." },
+        { title: "Polish & Publish", tool: "Canva AI", icon: "🚀", url: "https://www.canva.com", description: "Improve visuals and brand style before final publishing." }
+      ],
+      images: [
+        { title: "Write Prompt Idea", tool: "ChatGPT", icon: "💡", url: "https://chat.openai.com", description: "Create detailed image prompts with style and composition cues." },
+        { title: "Generate Drafts", tool: "Leonardo AI", icon: "🖼️", url: "https://leonardo.ai", description: "Generate multiple visual drafts from prompt variations." },
+        { title: "Upscale & Variations", tool: "Freepik AI", icon: "📐", url: "https://www.freepik.com/ai", description: "Enhance quality and test alternate styles or formats." },
+        { title: "Final Edit", tool: "Canva AI", icon: "🎯", url: "https://www.canva.com", description: "Add typography, framing, and export-ready final visuals." }
+      ],
+      coding: [
+        { title: "Break Problem", tool: "ChatGPT", icon: "🧠", url: "https://chat.openai.com", description: "Convert requirement into clear functions, logic, and milestones." },
+        { title: "Write Code", tool: "Codeium", icon: "💻", url: "https://codeium.com", description: "Generate implementation drafts directly in your editor." },
+        { title: "Debug & Test", tool: "Claude AI", icon: "🛠️", url: "https://claude.ai", description: "Analyze errors, edge cases, and improve reliability." },
+        { title: "Document Solution", tool: "Notion AI", icon: "📚", url: "https://www.notion.so", description: "Create clean documentation and next-step notes." }
+      ]
+    };
+
+    // Render selected workflow with animated step cards.
+    function renderWizard(taskKey){
+      const container = document.getElementById("wizardSteps");
+      container.innerHTML = "";
+
+      if(!taskKey || !WIZARD_WORKFLOWS[taskKey]){
+        container.innerHTML = '<div class="wizard-empty">Select a task to see step-by-step workflow.</div>';
+        return;
+      }
+
+      const steps = WIZARD_WORKFLOWS[taskKey];
+      steps.forEach(function(step, idx){
+        const card = document.createElement("div");
+        card.className = "wizard-step";
+        card.innerHTML =
+          '<div class="wizard-dot">' + (idx + 1) + "</div>" +
+          '<div class="wizard-head">' +
+          "<strong>" + step.title + "</strong>" +
+          '<a class="tool-chip" href="' + step.url + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">' + step.icon + " " + step.tool + " ↗</a>" +
+          "</div>" +
+          "<div>" + step.description + "</div>";
+        container.appendChild(card);
+
+        // Staggered reveal animation for smooth appearance.
+        setTimeout(function(){
+          card.classList.add("show");
+        }, idx * 120);
+      });
+    }
+
+    // Initialize wizard events.
+    function initTaskWizard(){
+      const select = document.getElementById("wizardTask");
+      if(!select) return;
+      select.addEventListener("change", function(e){
+        renderWizard(e.target.value);
+      });
+    }
+
+    // Copy prompt text from Prompt Learning Lab cards.
+    function copyLabPrompt(promptId){
+      const promptEl = document.getElementById(promptId);
+      if(!promptEl) return;
+      navigator.clipboard.writeText(promptEl.innerText.trim()).then(function(){
+        alert("Prompt copied.");
+      });
+    }
+
+    // FAQ accordion behavior (single-open style).
+    function initFaqAccordion(){
+      const faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach(function(item){
+        const btn = item.querySelector(".faq-question");
+        const icon = item.querySelector(".faq-icon");
+        const answer = item.querySelector(".faq-answer");
+        const answerId = "faq-answer-" + Math.random().toString(36).slice(2, 8);
+        answer.id = answerId;
+        btn.setAttribute("aria-controls", answerId);
+        btn.setAttribute("aria-expanded", "false");
+        btn.addEventListener("click", function(){
+          faqItems.forEach(function(other){
+            if(other !== item){
+              other.classList.remove("open");
+              const otherBtn = other.querySelector(".faq-question");
+              const otherIcon = other.querySelector(".faq-icon");
+              if(otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+              if(otherIcon) otherIcon.textContent = "+";
+            }
+          });
+          item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", item.classList.contains("open") ? "true" : "false");
+          icon.textContent = item.classList.contains("open") ? "-" : "+";
+        });
+      });
+    }
+
+    function initThemeToggle(){
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if(savedTheme === "dark"){
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      const toggle = document.getElementById("themeToggle");
+      if(!toggle) return;
+      toggle.addEventListener("click", function(){
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if(isDark){
+          document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem(THEME_KEY, "light");
+        }else{
+          document.documentElement.setAttribute("data-theme", "dark");
+          localStorage.setItem(THEME_KEY, "dark");
+        }
+      });
+    }
+
+    function initNavScrollSpy(){
+      const links = document.querySelectorAll("#mainNav a");
+      const sections = Array.from(links).map(function(link){
+        const id = link.getAttribute("href").replace("#", "");
+        return document.getElementById(id);
+      }).filter(Boolean);
+
+      const observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          links.forEach(function(link){
+            const isActive = link.getAttribute("href") === "#" + entry.target.id;
+            link.classList.toggle("active", isActive);
+          });
+        });
+      }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+
+      sections.forEach(function(section){
+        observer.observe(section);
+      });
+    }
+
+    function initEarningReveal(){
+      const cards = document.querySelectorAll(".earning-card");
+      if(!cards.length) return;
+      // Show all cards immediately with a staggered delay
+      cards.forEach(function(card, idx){
+        setTimeout(function(){
+          card.classList.add("show");
+        }, idx * 80);
+      });
+    }
+
+    const PROMPT_GAME_QUESTIONS = [
+      { bad: "write essay", options: ["Write essay", "Write a 500-word essay explaining artificial intelligence and its applications."], correct: 1 },
+      { bad: "make blog", options: ["Make blog about technology.", "Write a 500-word blog explaining the future of artificial intelligence for beginners."], correct: 1 },
+      { bad: "create website", options: ["Create website.", "Create HTML and CSS code for a personal portfolio website with About, Projects, and Contact sections."], correct: 1 },
+      { bad: "social post", options: ["Write one social media post.", "Write 3 engaging LinkedIn posts for a small business about AI productivity tips."], correct: 1 },
+      { bad: "summarize", options: ["Summarize this.", "Summarize this article in 5 bullet points with key insights and one actionable takeaway."], correct: 1 }
+    ];
+    const MATCHING_GAME_QUESTIONS = [
+      { task: "Generate an image", options: ["ChatGPT", "Leonardo AI", "Excel"], correct: "Leonardo AI" },
+      { task: "Create presentation slides", options: ["Gamma AI", "Photoshop", "Calculator"], correct: "Gamma AI" },
+      { task: "AI writing and coding help", options: ["ChatGPT", "Paint", "File Explorer"], correct: "ChatGPT" },
+      { task: "Design logo concepts", options: ["Looka", "Notepad", "PowerPoint"], correct: "Looka" }
+    ];
+    const QUIZ_GAME_QUESTIONS = [
+      { q: "Which AI tool is commonly used for writing and coding assistance?", options: ["ChatGPT", "PowerPoint", "Paint"], correct: "ChatGPT" },
+      { q: "Why are detailed prompts helpful?", options: ["They confuse AI", "They improve output quality", "They reduce creativity"], correct: "They improve output quality" },
+      { q: "Which is a safe AI practice?", options: ["Share sensitive passwords", "Verify important information", "Copy without review"], correct: "Verify important information" },
+      { q: "Which tool is useful for AI presentation generation?", options: ["Gamma AI", "Calculator", "Task Manager"], correct: "Gamma AI" },
+      { q: "What should a good prompt include?", options: ["Only one word", "Topic and clear instructions", "No context"], correct: "Topic and clear instructions" }
+    ];
+
+    let pIndex = 0, pScore = 0, pAnswered = false;
+    let mIndex = 0, mScore = 0, mAnswered = false;
+    let qIndex = 0, qScore = 0, qAnswered = false;
+    let journeyState = {
+      score: 0,
+      promptAttempted: false,
+      promptCorrectIdx: [],
+      matchingCorrectIdx: [],
+      quizCorrectIdx: [],
+      workflowCompleted: false,
+      dailyCompletedDate: "",
+      badges: {
+        promptBeginner: false,
+        promptExpert: false,
+        toolExplorer: false,
+        aiChallenger: false,
+        aiMaster: false
+      }
+    };
+
+    function loadJourney(){
+      const raw = localStorage.getItem(JOURNEY_KEY);
+      if(!raw) return;
+      try{
+        const parsed = JSON.parse(raw);
+        journeyState = Object.assign(journeyState, parsed);
+      }catch(_e){
+        // Keep default state.
+      }
+    }
+
+    function saveJourney(){
+      localStorage.setItem(JOURNEY_KEY, JSON.stringify(journeyState));
+    }
+
+    function awardPointsIfNew(bucket, idx, points){
+      if(journeyState[bucket].includes(idx)) return false;
+      journeyState[bucket].push(idx);
+      journeyState.score = Math.min(100, journeyState.score + points);
+      return true;
+    }
+
+    function getCurrentLevel(score){
+      if(score <= 30) return { name: "Beginner Explorer 🌱", key: "Beginner Explorer" };
+      if(score <= 60) return { name: "AI Learner 🚀", key: "AI Learner" };
+      if(score <= 85) return { name: "AI Practitioner 🧠", key: "AI Practitioner" };
+      return { name: "AI Master 🏆", key: "AI Master" };
+    }
+
+    function refreshJourneyUI(){
+      const levelName = document.getElementById("journeyLevelName");
+      const levelMsg = document.getElementById("journeyLevelMsg");
+      const progressText = document.getElementById("journeyProgressText");
+      const progressFill = document.getElementById("journeyProgressFill");
+      const progressMsg = document.getElementById("journeyProgressMsg");
+      if(!levelName || !levelMsg || !progressText || !progressFill || !progressMsg) return;
+
+      const level = getCurrentLevel(journeyState.score);
+      levelName.textContent = level.name;
+      levelMsg.innerHTML = "Dear learner, you are currently at the <strong>" + level.key + "</strong> level. Continue practicing to reach the next level.";
+      progressText.textContent = journeyState.score + "% Completed";
+      progressFill.style.width = journeyState.score + "%";
+      progressMsg.textContent = "Dear learner, you are making great progress in your AI learning journey.";
+
+      if(journeyState.promptAttempted) journeyState.badges.promptBeginner = true;
+      if(journeyState.promptCorrectIdx.length >= 5) journeyState.badges.promptExpert = true;
+      if(journeyState.matchingCorrectIdx.length >= MATCHING_GAME_QUESTIONS.length) journeyState.badges.toolExplorer = true;
+      if(journeyState.quizCorrectIdx.length >= QUIZ_GAME_QUESTIONS.length) journeyState.badges.aiChallenger = true;
+      if(journeyState.score > 85) journeyState.badges.aiMaster = true;
+
+      document.querySelectorAll(".badge-item").forEach(function(el){
+        const key = el.getAttribute("data-badge");
+        const unlocked = !!journeyState.badges[key];
+        el.classList.toggle("unlocked", unlocked);
+        const status = el.querySelector(".badge-status");
+        if(status) status.textContent = unlocked ? "Unlocked" : "Locked";
+      });
+
+      saveJourney();
+    }
+
+    function showFeedback(el, msg, isOk){
+      if(!el) return;
+      el.textContent = msg;
+      el.className = "game-feedback " + (isOk ? "ok" : "no") + " show";
+    }
+
+    function renderPromptGame(){
+      const q = PROMPT_GAME_QUESTIONS[pIndex];
+      const bad = document.getElementById("pBadPrompt");
+      const options = document.getElementById("pGameOptions");
+      const progress = document.getElementById("pGameProgress");
+      const score = document.getElementById("pGameScore");
+      const feedback = document.getElementById("pGameFeedback");
+      if(!q || !bad || !options || !progress || !score || !feedback) return;
+      pAnswered = false;
+      bad.textContent = q.bad;
+      progress.textContent = "Question " + (pIndex + 1) + " of " + PROMPT_GAME_QUESTIONS.length;
+      score.textContent = "Score: " + pScore;
+      feedback.className = "game-feedback";
+      feedback.textContent = "";
+      options.innerHTML = "";
+      q.options.forEach(function(opt, idx){
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "game-option";
+        btn.textContent = "Option " + String.fromCharCode(65 + idx) + ": " + opt;
+        btn.addEventListener("click", function(){
+          if(pAnswered) return;
+          pAnswered = true;
+          journeyState.promptAttempted = true;
+          const ok = idx === q.correct;
+          if(ok){
+            pScore += 1;
+            awardPointsIfNew("promptCorrectIdx", pIndex, 6);
+            showFeedback(feedback, "Great job, dear learner! Detailed prompts help AI generate better results.", true);
+          }else{
+            showFeedback(feedback, "Good try, dear learner! Adding details such as topic and length makes prompts clearer.", false);
+          }
+          refreshJourneyUI();
+          score.textContent = "Score: " + pScore;
+        });
+        options.appendChild(btn);
+      });
+    }
+
+    function renderMatchingGame(){
+      const q = MATCHING_GAME_QUESTIONS[mIndex];
+      const task = document.getElementById("mGameTask");
+      const options = document.getElementById("mGameOptions");
+      const score = document.getElementById("mGameScore");
+      const feedback = document.getElementById("mGameFeedback");
+      if(!q || !task || !options || !score || !feedback) return;
+      mAnswered = false;
+      task.textContent = "Task: " + q.task;
+      score.textContent = "Score: " + mScore;
+      feedback.className = "game-feedback";
+      feedback.textContent = "";
+      options.innerHTML = "";
+      q.options.forEach(function(opt){
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "game-option";
+        btn.textContent = opt;
+        btn.addEventListener("click", function(){
+          if(mAnswered) return;
+          mAnswered = true;
+          const ok = opt === q.correct;
+          if(ok){
+            mScore += 1;
+            awardPointsIfNew("matchingCorrectIdx", mIndex, 6);
+            showFeedback(feedback, "Excellent choice, dear learner!", true);
+          }else{
+            showFeedback(feedback, "Good try, dear learner! The better match for this task is " + q.correct + ".", false);
+          }
+          refreshJourneyUI();
+          score.textContent = "Score: " + mScore;
+        });
+        options.appendChild(btn);
+      });
+    }
+
+    function renderQuizGame(){
+      const q = QUIZ_GAME_QUESTIONS[qIndex];
+      const question = document.getElementById("qGameQuestion");
+      const options = document.getElementById("qGameOptions");
+      const progress = document.getElementById("qGameProgress");
+      const score = document.getElementById("qGameScore");
+      const feedback = document.getElementById("qGameFeedback");
+      const result = document.getElementById("qGameResult");
+      if(!q || !question || !options || !progress || !score || !feedback || !result) return;
+      qAnswered = false;
+      question.textContent = "Question: " + q.q;
+      progress.textContent = "Question " + (qIndex + 1) + " of " + QUIZ_GAME_QUESTIONS.length;
+      score.textContent = "Score: " + qScore;
+      feedback.className = "game-feedback";
+      feedback.textContent = "";
+      result.className = "game-result";
+      result.textContent = "";
+      options.innerHTML = "";
+      q.options.forEach(function(opt){
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "game-option";
+        btn.textContent = opt;
+        btn.addEventListener("click", function(){
+          if(qAnswered) return;
+          qAnswered = true;
+          const ok = opt === q.correct;
+          if(ok){
+            qScore += 1;
+            awardPointsIfNew("quizCorrectIdx", qIndex, 8);
+            showFeedback(feedback, "Great answer, dear learner! You selected the correct option.", true);
+          }else{
+            showFeedback(feedback, "Nice effort, dear learner! The correct answer is " + q.correct + ".", false);
+          }
+          refreshJourneyUI();
+          score.textContent = "Score: " + qScore;
+          if(qIndex === QUIZ_GAME_QUESTIONS.length - 1){
+            result.textContent = "Wonderful effort, dear learner! You scored " + qScore + " out of " + QUIZ_GAME_QUESTIONS.length + ".";
+            result.classList.add("show");
+          }
+        });
+        options.appendChild(btn);
+      });
+    }
+
+    function checkWorkflowGame(){
+      const s1 = document.getElementById("wfStep1").value;
+      const s2 = document.getElementById("wfStep2").value;
+      const s3 = document.getElementById("wfStep3").value;
+      const s4 = document.getElementById("wfStep4").value;
+      const fb = document.getElementById("wfFeedback");
+      if(!fb) return;
+      const isCorrect = s1 === "1" && s2 === "2" && s3 === "3" && s4 === "4";
+      if(isCorrect){
+        if(!journeyState.workflowCompleted){
+          journeyState.workflowCompleted = true;
+          journeyState.score = Math.min(100, journeyState.score + 10);
+        }
+        refreshJourneyUI();
+        showFeedback(fb, "Excellent workflow, dear learner! Combining AI tools helps complete tasks efficiently.", true);
+      }else{
+        showFeedback(fb, "Good try, dear learner! Recommended order is: 1) ChatGPT, 2) Leonardo AI, 3) Gamma AI, 4) Canva.", false);
+      }
+    }
+
+    function normalizeText(text){
+      return text.toLowerCase().replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function initDailyChallenge(){
+      const btn = document.getElementById("dailyCheckBtn");
+      const input = document.getElementById("dailyInput");
+      const answer = document.getElementById("dailyAnswerKey");
+      const feedback = document.getElementById("dailyFeedback");
+      if(!btn || !input || !answer || !feedback) return;
+
+      btn.addEventListener("click", function(){
+        const user = normalizeText(input.value);
+        const correct = normalizeText(answer.textContent);
+        if(!user){
+          showFeedback(feedback, "Dear learner, please enter your improved prompt before checking.", false);
+          return;
+        }
+
+        const today = new Date().toISOString().slice(0, 10);
+        const hasKeywords = user.includes("600 word") && user.includes("blog") && user.includes("artificial intelligence") && user.includes("students");
+        const isCorrect = user === correct || hasKeywords;
+
+        if(isCorrect){
+          if(journeyState.dailyCompletedDate !== today){
+            journeyState.dailyCompletedDate = today;
+            journeyState.score = Math.min(100, journeyState.score + 10);
+            refreshJourneyUI();
+            showFeedback(feedback, "Excellent work, dear learner! You earned 10 points.", true);
+          }else{
+            showFeedback(feedback, "Dear learner, today's challenge is already completed. Wonderful consistency!", true);
+          }
+        }else{
+          showFeedback(feedback, "Good try, dear learner! Include topic, length, and clear purpose to improve your prompt.", false);
+        }
+      });
+    }
+
+    function initLearningGame(){
+      const pNext = document.getElementById("pGameNextBtn");
+      const mNext = document.getElementById("mGameNextBtn");
+      const qNext = document.getElementById("qGameNextBtn");
+      const wfCheck = document.getElementById("wfCheckBtn");
+      if(pNext){
+        pNext.addEventListener("click", function(){
+          pIndex = (pIndex + 1) % PROMPT_GAME_QUESTIONS.length;
+          renderPromptGame();
+        });
+      }
+      if(mNext){
+        mNext.addEventListener("click", function(){
+          mIndex = (mIndex + 1) % MATCHING_GAME_QUESTIONS.length;
+          renderMatchingGame();
+        });
+      }
+      if(qNext){
+        qNext.addEventListener("click", function(){
+          qIndex = (qIndex + 1) % QUIZ_GAME_QUESTIONS.length;
+          if(qIndex === 0){
+            qScore = 0;
+          }
+          renderQuizGame();
+        });
+      }
+      if(wfCheck){
+        wfCheck.addEventListener("click", checkWorkflowGame);
+      }
+      renderPromptGame();
+      renderMatchingGame();
+      renderQuizGame();
+    }
+
+    window.onload = function(){
+      initThemeToggle();
+      initNavScrollSpy();
+      initFavorites();
+      initToolLogos();
+      resetToolFilters();
+      loadJourney();
+      refreshJourneyUI();
+      initTaskWizard();
+      initDailyChallenge();
+      initLearningGame();
+      initFaqAccordion();
+      initEarningReveal();
+    };
+  </script>
+</body>
+</html>
